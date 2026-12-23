@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#cfe0ea">
+<title>כפר גנים ג׳ בתלת ממד</title>
+  <script type="module" crossorigin src="./assets/index-BvIlK5H2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DgoXB8SF.css">
+<meta name="description" content="טיול ורכיבה על אופניים חשמליים בשכונת כפר גנים ג׳ בפתח תקווה, במודל תלת ממד בקנה מידה אמיתי">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eitan940.github.io/kfar-ganim-3d/"><meta property="og:title" content="כפר גנים ג׳ בתלת ממד"><meta property="og:description" content="טיול ורכיבה על אופניים חשמליים בשכונת כפר גנים ג׳ בפתח תקווה, במודל תלת ממד בקנה מידה אמיתי">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="כפר גנים ג׳">
+</head>
+<body>
+<canvas id="view" aria-label="השכונה בתלת ממד"></canvas>
+<div id="load" role="status">
+  <h1>כפר גנים ג׳</h1>
+  <p id="doing">טוען</p>
+  <progress id="bar" max="100" value="0" aria-label="טוען"></progress>
+  <p id="percent">0%</p>
+  <button id="again" hidden>לנסות שוב</button>
+</div>
+<script>
+  // Runs before the model, so that a failure anywhere is shown instead of an endless wait.
+  { const $ = i => document.getElementById(i);
+    window.__loading = true;
+    window.__say = (p, t) => { if (!window.__loading) return; $('percent').textContent = Math.round(p) + '%'; $('bar').value = p; $('doing').textContent = t; };
+    const stop = window.__stop = why => {
+      window.__loading = false; let b = $('load');
+      if (!b) { b = document.createElement('div'); b.id = 'load'; b.innerHTML = '<h1>כפר גנים ג׳</h1><p id="doing"></p><progress id="bar"></progress><p id="percent"></p><button id="again">לנסות שוב</button>'; document.body.append(b); }
+      $('percent').textContent = ''; $('bar').hidden = true; $('doing').textContent = why; $('again').hidden = false; $('again').onclick = () => location.reload(); };
+    addEventListener('error', e => { if (window.__loading) stop('השכונה לא נפתחה. ' + (e.message?.replace(/^Uncaught (Error: )?/, '') || 'קובץ התוכנה לא הגיע, כדאי לבדוק את החיבור.')); }, true);
+    addEventListener('unhandledrejection', e => { if (window.__loading) stop('השכונה לא נפתחה. ' + String(e.reason?.message ?? e.reason)); }); }
+</script>
+<div id="hud" hidden></div>
+<div id="film" hidden><video muted playsinline disablepictureinpicture></video><h2>כפר גנים ג׳<small>פתח תקווה</small></h2><button id="skip">דילוג</button></div>
+<aside id="card" hidden></aside>
+</body>
+</html>
